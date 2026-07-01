@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es-mx">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Estudiante</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+</head>
+<body>
+    <h2>Modificar Datos del Estudiante</h2>
+    <form class="form-contenedor" method="post">
+        <div class="campo">
+            <label>Matrícula:</label>
+            <input type="text" name="matricula" value="{{ estudiante.matricula }}" required>
+        </div>
+        <div class="campo">
+            <label>Nombre(s):</label>
+            <input type="text" name="nombre" value="{{ estudiante.nombre }}" required>
+        </div>
+        <div class="campo">
+            <label>Apellido Paterno:</label>
+            <input type="text" name="apellido_paterno" value="{{ estudiante.apellido_paterno }}" required>
+        </div>
+        <div class="campo">
+            <label>Apellido Materno:</label>
+            <input type="text" name="apellido_materno" value="{{ estudiante.apellido_materno }}" required>
+        </div>
+        <div class="campo">
+            <label>Edad:</label>
+            <input type="number" name="edad" min="1" value="{{ estudiante.edad }}" required>
+        </div>
+        <div class="campo">
+            <label>Semestre:</label>
+            <input type="number" name="semestre" min="1" value="{{ estudiante.semestre }}" required>
+        </div>
+        <div class="campo">
+            <label>Grupo:</label>
+            <input type="text" name="grupo" value="{{ estudiante.grupo }}" required>
+        </div>
+        <div class="campo">
+            <label>Carrera:</label>
+            <input type="text" name="carrera" value="{{ estudiante.carrera }}" required>
+        </div>
+        <div class="campo">
+            <label>Correo:</label>
+            <input type="email" name="correo" value="{{ estudiante.correo }}" required>
+        </div>
+        <div style="display:flex; gap:1rem; margin-top:1rem;">
+            <button type="submit">Actualizar</button>
+            <a href="{{ url_for('inicio') }}">Cancelar</a>
+        </div>
+    </form>
+</body>
+</html>

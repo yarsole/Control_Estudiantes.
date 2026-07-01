@@ -1,0 +1,78 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 2rem;
+    background-color: #f5f7fb;
+    color: #222;
+}
+
+h1, h2 {
+    color: #1f4e79;
+}
+
+.info-total {
+    margin-bottom: 1rem;
+    font-weight: bold;
+}
+
+.busqueda, .filtros {
+    margin-bottom: 1rem;
+}
+
+form {
+    margin-bottom: 0.5rem;
+}
+
+input, select, button, a.btn-link {
+    padding: 0.4rem 0.6rem;
+    margin-right: 0.5rem;
+}
+
+button {
+    background-color: #1f4e79;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #163a58;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 0.6rem;
+    text-align: left;
+}
+
+th {
+    background-color: #e9f2fb;
+}
+
+.acciones a {
+    margin-right: 0.5rem;
+}
+
+.form-contenedor {
+    background: white;
+    padding: 1rem;
+    max-width: 500px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 0.75rem;
+}
+
+.campo label {
+    margin-bottom: 0.25rem;
+    font-weight: bold;
+}

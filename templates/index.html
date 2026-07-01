@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es-mx">
+<head>
+    <meta charset="UTF-8">
+    <title>Control de Estudiantes</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+</head>
+<body>
+    <h1>Sistema de Control Escolar</h1>
+    <div class="info-total">Total de estudiantes: {{ total }}</div>
+
+    {# Búsquedas #}
+    <div class="busqueda">
+        <form method="get">
+            <input type="text" name="buscar_matricula" placeholder="Buscar por matrícula">
+            <button type="submit">Buscar</button>
+        </form>
+        <form method="get">
+            <input type="text" name="buscar_nombre" placeholder="Buscar por nombre">
+            <button type="submit">Buscar</button>
+        </form>
+    </div>
+
+    {# Filtros y orden #}
+    <div class="filtros">
+        <form method="get">
+            <input type="text" name="filtrar_grupo" placeholder="Filtrar por grupo">
+            <button type="submit">Filtrar</button>
+        </form>
+        <a href="{{ url_for('inicio', ordenar='semestre') }}">Ordenar por semestre</a>
+        <a href="{{ url_for('inicio') }}">Ver todos</a>
+    </div>
+
+    <a href="{{ url_for('agregar_estudiante') }}" style="margin-bottom:1rem; display:inline-block;">Agregar estudiante</a>
+
+    {# Tabla #}
+    <table>
+        <thead>
+            <tr>
+                <th>Matrícula</th>
+                <th>Nombre(s)</th>
+                <th>Edad</th>
+                <th>Semestre</th>
+                <th>Grupo</th>
+                <th>Carrera</th>
+                <th>Correo</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for e in estudiantes %}
+            <tr>
+                <td>{{ e.matricula }}</td>
+                <td>{{ e.nombre }} {{ e.apellido_paterno }} {{ e.apellido_materno }}</td>
+                <td>{{ e.edad }}</td>
+                <td>{{ e.semestre }}</td>
+                <td>{{ e.grupo }}</td>
+                <td>{{ e.carrera }}</td>
+                <td>{{ e.correo }}</td>
+                <td class="acciones">
+                    <a href="{{ url_for('editar_estudiante', id_est=e._id) }}">Editar</a>
+                    <a href="{{ url_for('eliminar_estudiante', id_est=e._id) }}" class="btn-eliminar" onclick="return confirm('¿Eliminar este registro?')">Eliminar</a>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="8" style="text-align:center;">Sin registros</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
